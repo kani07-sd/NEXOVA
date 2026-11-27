@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Company intelligence{% endblock %}
+{% block crumb %}Company intelligence{% endblock %}
+{% block content %}
+<div class="page-title">
+  <div class="eyebrow">THIRD YEAR ONWARD · INDUSTRY RESEARCH</div>
+  <h1>Company intelligence</h1>
+  <p>Explore employers near home and leading technology companies across India. Use official websites to verify openings, location, eligibility and application deadlines.</p>
+</div>
+<div class="company-toolbar">
+  <input id="companySearch" type="search" placeholder="Search company, city, skill or role…" aria-label="Search companies">
+  <select id="companyGroup" aria-label="Filter company category"><option value="all">All companies</option><option value="Local">Local companies</option><option value="Top Company">Top companies</option></select>
+  <select id="companyCity" aria-label="Filter company location"><option value="all">All locations</option><option value="Erode">Erode</option><option value="Coimbatore">Coimbatore</option><option value="India / Global">India / Global</option><option value="India">India</option><option value="Tamil Nadu / India">Tamil Nadu / India</option></select>
+</div>
+<div class="company-count" id="companyCount">{{ company_directory|length }} companies listed</div>
+<div class="company-directory" id="companyDirectory">
+{% for c in company_directory %}
+<article class="company-profile-card" data-group="{{ c.group }}" data-city="{{ c.city }}" data-search="{{ (c.name ~ ' ' ~ c.city ~ ' ' ~ c.focus ~ ' ' ~ c.roles)|lower }}">
+  <div class="company-card-top"><span class="company-type">{{ c.group }}</span><span class="company-location">⌖ {{ c.city }}</span></div>
+  <h3>{{ c.name }}</h3>
+  <p class="company-focus">{{ c.focus }}</p>
+  <div class="company-role"><b>Relevant role areas</b><p>{{ c.roles }}</p></div>
+  <p class="company-note">{{ c.note }}</p>
+  <div class="company-actions"><a class="card-link" href="{{ c.careers }}" target="_blank" rel="noopener noreferrer">Careers / opportunities ↗</a><a class="company-site" href="{{ c.website }}" target="_blank" rel="noopener noreferrer">Company website</a></div>
+</article>
+{% endfor %}
+</div>
+<div class="hint company-hint"><b>Important:</b> This is an employer discovery directory, not a live job feed or ranking. A company being listed does not mean it is hiring freshers today. Always verify the role, experience requirement, work location and application deadline on the official page. Never pay money to obtain a job or internship.</div>
+{% if u['year']=='Final Year' %}<div class="hint">For company-specific interview preparation, open <a href="{{ url_for('company_roadmap') }}">Company preparation roadmap</a> from the Career Preparation menu.</div>{% endif %}
+<script>
+(() => {
+  const search = document.getElementById('companySearch');
+  const group = document.getElementById('companyGroup');
+  const city = document.getElementById('companyCity');
+  const cards = [...document.querySelectorAll('.company-profile-card')];
+  const count = document.getElementById('companyCount');
+  function filterCompanies(){
+    const q = search.value.trim().toLowerCase(); let visible = 0;
+    cards.forEach(card => {
+      const matches = card.dataset.search.includes(q)
+        && (group.value === 'all' || card.dataset.group === group.value)
+        && (city.value === 'all' || card.dataset.city === city.value);
+      card.hidden = !matches; if(matches) visible++;
+    });
+    count.textContent = `${visible} ${visible === 1 ? 'company' : 'companies'} found`;
+  }
+  [search, group, city].forEach(el => el.addEventListener('input', filterCompanies));
+})();
+</script>
+{% endblock %}
