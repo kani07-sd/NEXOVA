@@ -1,69 +1,80 @@
 # NEXOVA – From Student to Skilled Professional
 
-NEXOVA is a local Flask + SQLite student growth platform. This update expands the year-wise learning roadmaps and adds a profile-based academic-year switcher.
+NEXOVA is a student career guidance and development platform designed to help engineering students build a clear path from their first year of college to their professional careers.
 
-## Main update: one account for all four years
+The platform brings together structured learning roadmaps, career exploration, technical skill development, interactive challenges, project management, company intelligence, and placement preparation in one place.
 
-- Register once and continue using the same email and password throughout your degree.
-- Open **Profile & Academic Settings** in the sidebar, just above Log out.
-- Change the current academic year to First, Second, Third or Final Year.
-- Saving the profile takes you directly to the selected year's dashboard.
-- Checklist progress is stored by student + academic year + task. Switching years does not delete or reset previous-year checklist completion.
-- Journal entries, projects, test attempts and application records remain in the same account.
+## Main Features
 
-## Year-wise learning
+- **Year-wise Learning Roadmaps:** Structured learning paths for First, Second, Third, and Final Year students.
+- **Career Exploration:** Explore technology careers and understand the skills required for different professional roles.
+- **Interactive Learning Games:** Practice logical thinking through puzzles, bug hunts, pattern challenges, and problem-solving activities.
+- **Technical Skill Development:** Learn programming, DSA, databases, web development, and AI-related technologies.
+- **Learning Resources:** Access organized technical learning materials and external references.
+- **Company Intelligence:** Explore leading technology companies and regional companies across Erode and Coimbatore.
+- **Project Management:** Add projects and maintain a record of practical development.
+- **Progress Journal:** Document daily learning, achievements, completed tasks, and future goals.
+- **Performance Tracking:** Monitor learning activities, projects, and assessment attempts.
+- **Academic-Year Management:** Continue with one account across all four academic years while maintaining year-specific progress.
 
-### First Year
-- Visual game arcade: visual pattern puzzles, bug hunts, logic challenges, memory and sequence games.
-- Detailed LinkedIn and GitHub profile setup guides.
-- Project presentation, paper presentation, hackathon workflow and beginner resume.
-- C, Python, Java and AI career awareness only; deep programming is not required in this year.
+## Technology Stack
 
-### Second Year
-- Detailed Python subtopics: setup, variables, data types, operators, strings, conditions, loops, functions, collections, comprehensions, recursion, file handling, exceptions, modules, OOP, iterators, debugging and tests.
-- C and Java programming, OOP, Java collections, SQL and Git/GitHub.
-- DSA from complexity and arrays through linked lists, stacks, queues, hashing, trees, heaps, graphs, greedy and dynamic programming.
-- AI/ML: NumPy, Pandas, data cleaning, statistics, regression, classification, clustering, PCA, model evaluation, feature engineering and scikit-learn projects.
-- Deep learning: neural networks, perceptrons, activations, loss, optimizers, backpropagation, CNN, RNN/LSTM and transformer introduction.
-- Generative AI: LLM basics, prompt engineering, embeddings, vector search, RAG and small AI applications.
-- Web development, projects and professional portfolio.
-- Checklist items include relevant free learning resource links.
+- **Backend:** Python, Flask
+- **Frontend:** HTML, CSS, JavaScript
+- **Database:** SQLite
+- **Authentication:** Flask Session Management
+- **Development Environment:** Visual Studio Code
+- **Version Control:** Git and GitHub
 
-### Third Year
-- Advanced DSA patterns, graphs, dynamic programming and timed coding practice.
-- Detailed OS, DBMS, networking, OOP and software engineering revision.
-- Aptitude, research, internship readiness and technical assessments.
-- 20–30 project portfolio target, company intelligence and application tracking.
+## Project Structure
 
-### Final Year
-- Company-wise preparation and role mapping.
-- Advanced DSA, aptitude, core CS and timed mock assessments.
-- Technical and HR interview preparation.
-- Capstone implementation, testing, documentation and viva.
-- Resume, applications and placement readiness.
+NEXOVA/
+- app.py
+- requirements.txt
+- templates/
+- static/
+- instance/
+- README.md
 
-## Run on Windows
+## Installation and Setup
 
-1. Extract the ZIP.
-2. Open the extracted `NEXOVA` folder in VS Code.
-3. Double-click `run_windows.bat`, or run:
+### 1. Clone the Repository
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
-```
+    git clone https://github.com/kani07-sd/NEXOVA.git
 
-4. Open `http://127.0.0.1:5000`.
-5. Log in using your existing account. If this is your first run, create one account.
+### 2. Navigate to the Project Directory
 
-## Existing database safety
+    cd NEXOVA
 
-This update keeps the existing database path: `instance/nexova_student.db`. It does not delete or replace the database. New roadmap tasks are inserted with `INSERT OR IGNORE`; existing task completion rows are retained. Before replacing your local project folder, keep a backup copy of `instance/nexova_student.db`.
+### 3. Create a Virtual Environment
 
-## Notes
+    python -m venv .venv
 
-- Resource links open third-party learning sites in a new tab. Their content and availability are controlled by those providers.
-- Company links point to official career pages; verify current vacancies and eligibility on the employer's website.
-- This is a local student project prototype. Before public deployment, configure a strong `SECRET_KEY`, HTTPS, CSRF protection, rate limiting, email verification and production hosting.
+### 4. Activate the Environment
+
+    .venv\Scripts\activate
+
+### 5. Install Dependencies
+
+    pip install -r requirements.txt
+
+### 6. Run the Application
+
+    python app.py
+
+Open your browser and navigate to:
+
+    http://127.0.0.1:5000
+
+## Project Information
+
+- **Project Name:** NEXOVA
+- **Category:** Student Career Guidance and Development
+- **Developer:** Kanishka Senthilkumar
+- **Status:** Ongoing Development
+
+---
+
+*Learn with direction. Build with purpose. Grow with confidence.*
+
+**NEXOVA – From Student to Skilled Professional.**
